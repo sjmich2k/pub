@@ -1,4 +1,4 @@
-/*! kg.js v1 - interactive prerequisite knowledge graph engine for Claude inline widgets */
+/*! kg.js v2 - interactive prerequisite knowledge graph engine for Claude inline widgets */
 (function () {
   "use strict";
   var NS = "http://www.w3.org/2000/svg";
@@ -12,6 +12,8 @@
       rel: "목표와의 관계: ",
       explain: "새 채팅에서 설명 ↗",
       expand: "새 채팅에서 더 펼치기 ↗",
+      explainHere: "설명해줘 ↗",
+      expandHere: "더 펼쳐줘 ↗",
       graph: " 선수 지식 그래프",
       pExplain: function (t, n) {
         return t + "을(를) 공부하는 중이야. 그 선수 개념인 \"" + n.label + "\"" + (n.full ? " (" + n.full + ")" : "") + " (" + n.sub + ")를 목표 개념과의 연결을 중심으로 자세히 설명해줘. 아스키 그림 예시도 곁들이고, 수식이 있으면 각 항을 underbrace로 설명해줘.";
@@ -27,6 +29,8 @@
       rel: "How it leads to the target: ",
       explain: "Explain in new chat ↗",
       expand: "Expand in new chat ↗",
+      explainHere: "Explain this ↗",
+      expandHere: "Expand this ↗",
       graph: " prerequisite knowledge graph",
       pExplain: function (t, n) {
         return "I'm studying " + t + ". Explain its prerequisite \"" + n.label + "\"" + (n.full ? " (" + n.full + ")" : "") + " (" + n.sub + ") in depth, focusing on how it connects to the target. Include an ASCII diagram, and if there are formulas, annotate each term with underbrace.";
@@ -94,7 +98,10 @@
     return katexReady;
   }
 
+  function canSend() { return typeof window.sendPrompt === "function"; }
+
   function openChat(q) {
+    if (canSend()) { window.sendPrompt(q); return; }
     var u = "https://claude.ai/new?q=" + encodeURIComponent(q);
     if (typeof window.openLink === "function") window.openLink(u);
     else window.open(u, "_blank");
@@ -148,7 +155,8 @@
       b.appendChild(document.createTextNode(label));
       return b;
     }
-    var bExplain = chatBtn(L.explain), bExpand = chatBtn(L.expand);
+    var here = canSend();
+    var bExplain = chatBtn(here ? L.explainHere : L.explain), bExpand = chatBtn(here ? L.expandHere : L.expand);
 
     var byId = {}, deps = {}, outs = {}, learned = new Set(), sel = G.target;
     G.nodes.forEach(function (n) { byId[n.id] = n; deps[n.id] = []; outs[n.id] = []; });

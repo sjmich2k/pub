@@ -11,7 +11,7 @@ Claude 대화창 위젯에서 쓰는 인터랙티브 선수 지식 그래프 렌
 
 ```html
 <div id="kg-root"></div>
-<script src="https://cdn.jsdelivr.net/gh/<github-id>/pub@v1/kg.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/<github-id>/pub@v2/kg.js"></script>
 <script>
 KG.render({
   target: "sd",
