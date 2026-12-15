@@ -1,1 +1,60 @@
 # pub
+
+공개용 정적 파일 모음.
+
+## kg.js — 선수 지식 그래프 엔진
+
+Claude 대화창 위젯에서 쓰는 인터랙티브 선수 지식 그래프 렌더러입니다.
+엔진은 이 파일에 고정되어 있고, 위젯에는 그래프 데이터만 넣으면 됩니다.
+
+### 사용법
+
+```html
+<div id="kg-root"></div>
+<script src="https://cdn.jsdelivr.net/gh/<github-id>/pub@v1/kg.js"></script>
+<script>
+KG.render({
+  target: "sd",
+  topic: "Stable Diffusion",
+  lang: "ko",
+  rows: ["기초", "빌딩 블록", "핵심 모듈", "결합 방식", "목표"],
+  nodes: [
+    { id: "clip", label: "CLIP", full: "Contrastive Language-Image Pre-training",
+      sub: "텍스트 인코더", lv: 2, col: 2, desc: "...",
+      ascii: R`
+ text --> [Text Enc] --> t
+`, tex: String.raw`...`, why: "..." }
+  ],
+  edges: [["attn", "clip"]]
+});
+</script>
+```
+
+### 노드 필드
+
+| 필드 | 필수 | 설명 |
+|---|---|---|
+| `id` | O | 고유 id |
+| `label` | O | 노드 제목 (16자 이하) |
+| `full` | 줄임말이면 O | 풀네임. 상세 패널 제목 아래와 노드 툴팁에 표시 |
+| `sub` | O | 부제 |
+| `lv` | O | 층 (0 = 기초, 최댓값 = 목표) |
+| `col` |  | 가로 칸 0–3 (0.5 단위 가능) |
+| `desc` | O | 1–2문장 설명 |
+| `ascii` | O | 아스키 그림. `R` 태그 사용 |
+| `tex` |  | KaTeX 수식. `String.raw` 사용 |
+| `why` | O | 목표와의 관계 |
+
+### 그래프 옵션
+
+- `target`: 목표 노드 id
+- `topic`: 새 채팅 프롬프트에 쓰이는 주제 이름
+- `lang`: `"ko"`(기본) 또는 `"en"`
+- `rows`: 층별 캡션
+- `KG.render(G, root)`: `root`를 생략하면 `#kg-root`에 그립니다.
+
+수식이 있으면 KaTeX를 cdnjs에서 자동으로 불러옵니다.
+
+### 버전
+
+새 버전은 새 태그(`v2`, `v3` …)로 올리고, 스킬의 주소도 같은 태그로 바꿉니다.
