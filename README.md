@@ -58,3 +58,18 @@ KG.render({
 ### 버전
 
 새 버전은 새 태그(`v2`, `v3` …)로 올리고, 스킬의 주소도 같은 태그로 바꿉니다.
+
+## prereq-knowledge-graph 스킬 (Claude 플러그인)
+
+`kg.js`를 쓰는 스킬이 `plugins/prereq-knowledge-graph/`에 있고, 이 repo 자체가 플러그인 마켓플레이스입니다.
+
+Claude Code에서 설치:
+
+```
+/plugin marketplace add sjmich2k/pub
+/plugin install prereq-knowledge-graph@sjmich2k-pub
+```
+
+스킬 본문만 필요하면 `plugins/prereq-knowledge-graph/skills/prereq-knowledge-graph/SKILL.md`를
+`~/.claude/skills/prereq-knowledge-graph/SKILL.md`에 복사해도 됩니다.
+엔진 태그를 올리면(`v3` …) SKILL.md 템플릿의 주소와 `plugin.json`/`marketplace.json`의 `version`도 같이 올립니다.

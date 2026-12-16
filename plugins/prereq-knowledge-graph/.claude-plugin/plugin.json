@@ -1,0 +1,7 @@
+{
+  "name": "prereq-knowledge-graph",
+  "version": "2.0.0",
+  "description": "When the user asks about a concept and wants its prerequisites, or asks for a prerequisite/knowledge graph or learning map, render an interactive local knowledge graph inline instead of prose.",
+  "author": { "name": "sjmich2k" },
+  "repository": "https://github.com/sjmich2k/pub"
+}

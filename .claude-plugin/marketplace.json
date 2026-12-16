@@ -1,0 +1,12 @@
+{
+  "name": "sjmich2k-pub",
+  "owner": { "name": "sjmich2k" },
+  "plugins": [
+    {
+      "name": "prereq-knowledge-graph",
+      "source": "./plugins/prereq-knowledge-graph",
+      "description": "개념의 선수 지식을 인터랙티브 그래프 위젯으로 그려 주는 스킬 (엔진: kg.js)",
+      "version": "2.0.0"
+    }
+  ]
+}
