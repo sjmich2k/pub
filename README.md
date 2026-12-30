@@ -73,3 +73,19 @@ Claude Code에서 설치:
 스킬 본문만 필요하면 `plugins/prereq-knowledge-graph/skills/prereq-knowledge-graph/SKILL.md`를
 `~/.claude/skills/prereq-knowledge-graph/SKILL.md`에 복사해도 됩니다.
 엔진 태그를 올리면(`v3` …) SKILL.md 템플릿의 주소와 `plugin.json`/`marketplace.json`의 `version`도 같이 올립니다.
+
+## schutt-style-architecture 스킬 (Claude 플러그인)
+
+PaiNN 논문(Schütt et al., ICML 2021) Fig. 2 스타일로 모델 아키텍처 그림을 그리는 스킬입니다. 이름은 PaiNN 1저자에서 따왔습니다.
+결과물은 브라우저로 여는 HTML 한 파일입니다. 패널 a에 전체 모델, b·c…에 내부 블록을 그리고, 회색 레이어 크기 표기, 논문식 캡션, 모든 변수·블록·연산자의 hover 툴팁(커서 위쪽)을 넣습니다.
+
+- `plugins/schutt-style-architecture/skills/schutt-style-architecture/SKILL.md`: 작업 순서. 논문 → 공개 코드/config → weight shape 순으로 크기를 확인하고, parameter 수로 교차 검증한 뒤 그립니다.
+- `plugins/schutt-style-architecture/skills/schutt-style-architecture/scripts/schutt.py`: 스타일, 툴팁 스크립트, 그리기 함수(`box`, `linear`, `oplus`, `residual`, `loop`, `edge`, `cell` …).
+- `plugins/schutt-style-architecture/skills/schutt-style-architecture/examples/triangle_attention.py`: 그래프·블록·행렬 패널을 모두 쓰는 예시.
+
+설치:
+
+```
+/plugin marketplace add sjmich2k/pub
+/plugin install schutt-style-architecture@sjmich2k-pub
+```

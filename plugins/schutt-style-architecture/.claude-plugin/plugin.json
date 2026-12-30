@@ -1,0 +1,9 @@
+{
+  "name": "schutt-style-architecture",
+  "version": "1.0.0",
+  "description": "Draw a neural-network architecture figure in the style of the PaiNN paper's Fig. 2, as a standalone HTML file with lettered panels, layer widths, paper-style caption and hover tooltips.",
+  "author": {
+    "name": "sjmich2k"
+  },
+  "repository": "https://github.com/sjmich2k/pub"
+}
